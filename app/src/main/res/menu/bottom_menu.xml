@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/explore"
+        android:title="explore"
+        android:icon="@drawable/search"/>
+
+    <item
+        android:id="@+id/add"
+        android:title="add"
+        android:icon="@drawable/add_plus"/>
+
+    <item        android:id="@+id/notes"
+        android:title="notes"
+        android:icon="@android:drawable/ic_menu_edit" />
+
+    <item        android:id="@+id/chat"
+        android:title="chat"
+        android:icon="@drawable/ic_chat"/>
+
+    <item
+        android:id="@+id/profile"
+        android:title="profile"
+        android:icon="@drawable/person"/>
+
+</menu>

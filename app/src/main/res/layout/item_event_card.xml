@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/eventCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/home_card_bg"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/auth_divider">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Colour band (top accent by category) -->
+        <View
+            android:id="@+id/eventCategoryBand"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:background="@color/colorPrimaryNew" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Row 1: category emoji + date badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/eventCategoryEmoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎓"
+                    android:textSize="22sp"
+                    android:layout_marginEnd="8dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/eventCategoryChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:text="Education"
+                    android:textSize="9sp"
+                    android:textColor="@color/white"
+                    app:chipCornerRadius="999dp"
+                    app:chipStrokeWidth="0dp"
+                    app:closeIconVisible="false"
+                    app:chipIconVisible="false"
+                    app:chipMinHeight="22dp"
+                    app:chipStartPadding="8dp"
+                    app:chipEndPadding="8dp" />
+
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+
+                <!-- Free / Paid badge -->
+                <TextView
+                    android:id="@+id/eventPriceBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FREE"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/diff_beginner"
+                    android:background="@color/home_bg"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp" />
+            </LinearLayout>
+
+            <!-- Event title -->
+            <TextView
+                android:id="@+id/eventTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Event Title"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/home_text_primary"
+                android:fontFamily="@font/lexend_medium"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Date + time row -->
+            <TextView
+                android:id="@+id/eventDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📅  Wed, 15 May · 18:00"
+                android:textSize="12sp"
+                android:textColor="@color/home_text_secondary"
+                android:layout_marginBottom="3dp" />
+
+            <!-- Venue row -->
+            <TextView
+                android:id="@+id/eventVenue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📍  Hyatt Regency, Casablanca"
+                android:textSize="12sp"
+                android:textColor="@color/home_text_secondary"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Action row: attendees + button -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/eventAttendees"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="👥 124 going"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_text_secondary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/eventSaveButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:text="Save"
+                    android:textSize="12sp"
+                    android:textColor="@color/colorPrimaryNew"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    app:strokeColor="@color/colorPrimaryNew"
+                    app:cornerRadius="10dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/eventRegisterButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:text="Register →"
+                    android:textSize="12sp"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/colorPrimaryNew"
+                    app:cornerRadius="10dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

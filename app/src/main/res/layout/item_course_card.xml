@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/courseCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@color/home_card_bg"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/auth_divider">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Left colored difficulty strip -->
+        <View
+            android:id="@+id/difficulty_strip"
+            android:layout_width="5dp"
+            android:layout_height="match_parent"
+            android:background="@color/diff_beginner" />
+
+        <!-- Card content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Top row: emoji + title + difficulty badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/courseEmoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/emoji_book"
+                    android:textSize="26sp"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/courseTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Course Title"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/home_text_primary"
+                    android:fontFamily="@font/lexend_medium"
+                    android:maxLines="2"
+                    android:ellipsize="end" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/difficultyChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:text="BEGINNER"
+                    android:textSize="9sp"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/lexend_medium"
+                    app:chipCornerRadius="999dp"
+                    app:chipStrokeWidth="0dp"
+                    app:closeIconVisible="false"
+                    app:chipIconVisible="false"
+                    app:chipMinHeight="24dp"
+                    app:chipStartPadding="6dp"
+                    app:chipEndPadding="6dp" />
+            </LinearLayout>
+
+            <!-- Description (2 lines) -->
+            <TextView
+                android:id="@+id/courseDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Description goes here"
+                android:textSize="12sp"
+                android:textColor="@color/home_text_secondary"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+            <!-- Progress bar (thin, 4dp) -->
+            <ProgressBar
+                android:id="@+id/startedCourseProgressBar"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/colorPrimaryNew"
+                android:progressBackgroundTint="@color/home_progress_track"
+                android:layout_marginBottom="4dp" />
+
+            <!-- Steps + time label -->
+            <TextView
+                android:id="@+id/startedCourseProgressLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/placeholder_steps_count"
+                android:textSize="11sp"
+                android:textColor="@color/home_text_secondary"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Bottom row: field tag chip + action button -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/fieldTagChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="General"
+                    android:textSize="10sp"
+                    android:textColor="@color/colorPrimaryNew"
+                    app:chipBackgroundColor="@color/auth_bg"
+                    app:chipCornerRadius="999dp"
+                    app:chipStrokeColor="@color/colorPrimaryNew"
+                    app:chipStrokeWidth="1dp"
+                    app:closeIconVisible="false"
+                    app:chipIconVisible="false"
+                    app:chipMinHeight="24dp" />
+
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/startCourseButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/lexend_medium"
+                    app:backgroundTint="@color/colorPrimaryNew"
+                    app:cornerRadius="12dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

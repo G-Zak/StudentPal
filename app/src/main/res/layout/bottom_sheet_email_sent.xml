@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="28dp"
+    android:background="@color/auth_bg">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:background="@color/auth_divider"
+        android:backgroundTint="@color/auth_divider" />
+
+    <!-- Lottie animation (email sent) -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottie_email_sent"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_gravity="center_horizontal"
+        app:lottie_rawRes="@raw/student_animation"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="false" />
+
+    <TextView
+        android:id="@+id/bs_email_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:text="Check your email"
+        android:textSize="20sp"
+        android:fontFamily="@font/lexend_medium"
+        android:textColor="@color/auth_title" />
+
+    <TextView
+        android:id="@+id/bs_email_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="28dp"
+        android:text="We sent a verification link to your inbox. Open it to activate your account, then come back here."
+        android:textSize="14sp"
+        android:textColor="@color/auth_hint"
+        android:textAlignment="center"
+        android:lineSpacingExtra="3dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/bs_btn_continue"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Continue to profile setup"
+        android:textColor="@color/white"
+        android:fontFamily="@font/lexend_medium"
+        app:backgroundTint="@color/colorPrimaryNew"
+        app:cornerRadius="14dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/bs_btn_resend"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:text="Resend email"
+        android:textColor="@color/colorPrimaryNew"
+        app:strokeColor="@color/colorPrimaryNew"
+        app:cornerRadius="14dp" />
+
+</LinearLayout>

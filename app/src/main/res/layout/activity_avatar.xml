@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111827"
+>
+
+    <!-- ── Avatar canvas ────────────────────────────────────────────── -->
+    <com.example.studentpal.view.AvatarCanvasView
+        android:id="@+id/avatarCanvas"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/listeningBubble"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.48"
+    />
+
+    <!-- ── "Listening…" / AI reply bubble above the bottom bar ──────── -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/listeningBubble"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#1E2D45"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeColor="#334466"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+    >
+
+        <TextView
+            android:id="@+id/tvBubbleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:text="Listening…"
+            android:textColor="#DDEEFF"
+            android:textSize="14sp"
+            android:fontFamily="@font/lexend_light"
+            android:gravity="center"
+        />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ── Toggle camera button (above preview card) ─────────────────── -->
+    <ImageButton
+        android:id="@+id/btnToggleCamera"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="2dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_camera"
+        app:tint="#AAFFFFFF"
+        android:contentDescription="Toggle camera preview"
+        app:layout_constraintBottom_toTopOf="@id/cameraPreviewCard"
+        app:layout_constraintStart_toStartOf="parent"
+    />
+
+    <!-- ── Small live camera feed — bottom-left corner ────────────────── -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cameraPreviewCard"
+        android:layout_width="124dp"
+        android:layout_height="93dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="#1A1A2E"
+        app:strokeColor="#44FFFFFF"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintStart_toStartOf="parent"
+    >
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/avatarPreviewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+        />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ── Bottom bar ─────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1A1A2E"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+    >
+
+        <!-- Emotion label -->
+        <TextView
+            android:id="@+id/tvEmotion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:text="😐  Neutral"
+            android:textColor="#FFFFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="@font/lexend_medium"
+            android:gravity="center"
+        />
+
+        <!-- Action buttons row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="8dp"
+        >
+
+            <!-- Mute -->
+            <ImageButton
+                android:id="@+id/btnMuteAvatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_lock_silent_mode_off"
+                app:tint="#AAFFFFFF"
+                android:contentDescription="Mute"
+            />
+
+            <!-- Talk to avatar — the main voice interaction button -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnTalkToAvatar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:src="@android:drawable/ic_btn_speak_now"
+                app:backgroundTint="#5B4CF5"
+                app:tint="@android:color/white"
+                app:fabSize="normal"
+                android:contentDescription="Talk to avatar"
+            />
+
+            <!-- Close -->
+            <ImageButton
+                android:id="@+id/btnCloseAvatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                app:tint="#AAFFFFFF"
+                android:contentDescription="Close"
+            />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

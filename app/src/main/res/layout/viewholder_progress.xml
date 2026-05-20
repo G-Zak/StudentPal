@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="167dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/light_yellow_background"
+    android:layout_margin="8dp"
+    android:id="@+id/layout_RV">
+
+
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="march 20,2024"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:textColor="@color/darkGreen"/>
+
+    <ImageView
+        android:id="@+id/imageView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/doc"
+        android:layout_below="@id/textView1"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="20dp"/>
+
+    <TextView
+        android:id="@+id/imageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/imageView3"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="7dp"
+        android:layout_toEndOf="@id/imageView3"
+        android:text="Course name"
+        android:textColor="@color/darkGreen"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/progtext"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/imageView3"
+        android:layout_alignBottom="@id/progressBar"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="8dp"
+        android:layout_marginTop="4dp"
+        android:text="progress"
+        android:textSize="13sp" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/imageView3"
+        android:max="100"
+        android:progress="100"
+        android:progressTint="@color/darkGreen"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="19dp"/>
+
+    <TextView
+        android:id="@+id/progressPercent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="40%"
+        android:layout_below="@id/progressBar"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="16sp"
+        android:layout_marginTop="5dp"/>
+
+</RelativeLayout>

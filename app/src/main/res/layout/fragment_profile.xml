@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_bg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".presenter.fragments.Profile_Fragment"
+>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp"
+    >
+
+        <!-- 1. Header card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="@color/home_card_bg"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/auth_divider"
+            app:strokeWidth="1dp"
+        >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="20dp"
+            >
+
+                <FrameLayout
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                >
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/profileAvatar"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:contentDescription="@string/profile_avatar"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/CircleImageStyle"
+                    />
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/profileCameraFab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|end"
+                        android:contentDescription="@string/change_profile_photo"
+                        app:backgroundTint="@color/colorPrimaryNew"
+                        app:fabCustomSize="40dp"
+                        app:fabSize="mini"
+                        app:srcCompat="@drawable/ic_camera"
+                        app:tint="@color/white"
+                    />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/profileDisplayName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/lexend_medium"
+                    android:gravity="center"
+                    android:textColor="@color/home_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Alex Student"
+                />
+
+                <TextView
+                    android:id="@+id/profileEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lexend_light"
+                    android:gravity="center"
+                    android:textColor="@color/home_text_secondary"
+                    android:textSize="14sp"
+                    tools:text="user@uni.edu"
+                />
+
+                <TextView
+                    android:id="@+id/profileUniversityCity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/lexend_light"
+                    android:gravity="center"
+                    android:textColor="@color/home_text_secondary"
+                    android:textSize="13sp"
+                    tools:text="MIT · Cambridge"
+                />
+
+                <TextView
+                    android:id="@+id/profileFieldOfStudy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lexend_medium"
+                    android:gravity="center"
+                    android:textColor="@color/colorPrimaryNew"
+                    android:textSize="13sp"
+                    tools:text="Computer Science"
+                />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Avatar card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/profileAvatarCard"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="#111827"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+        >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="16dp"
+            >
+
+                <com.example.studentpal.view.AvatarCanvasView
+                    android:id="@+id/profileMiniAvatar"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp"
+                >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="My Avatar"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/lexend_medium"
+                    />
+
+                    <TextView
+                        android:id="@+id/profileAvatarMoodLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="😐 Neutral"
+                        android:textColor="#AAFFFFFF"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/lexend_light"
+                    />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenAvatar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="Open"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/lexend_medium"
+                    android:textColor="#FFFFFFFF"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:backgroundTint="@color/colorPrimaryNew"
+                    app:cornerRadius="12dp"
+                    app:strokeWidth="0dp"
+                />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 2. Stats row -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_medium"
+            android:text="@string/profile_stats_title"
+            android:textColor="@color/home_text_primary"
+            android:textSize="16sp"
+        />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:scrollbars="none"
+        >
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+            >
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="132dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    app:cardBackgroundColor="@color/home_card_bg"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="@color/auth_divider"
+                    app:strokeWidth="1dp"
+                >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                    >
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lexend_light"
+                            android:text="@string/stat_courses_enrolled"
+                            android:textColor="@color/home_text_secondary"
+                            android:textSize="11sp"
+                        />
+
+                        <TextView
+                            android:id="@+id/statCoursesEnrolled"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/lexend_medium"
+                            android:textColor="@color/colorPrimaryNew"
+                            android:textSize="22sp"
+                            tools:text="12"
+                        />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="132dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    app:cardBackgroundColor="@color/home_card_bg"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="@color/auth_divider"
+                    app:strokeWidth="1dp"
+                >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                    >
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lexend_light"
+                            android:text="@string/stat_steps_completed"
+                            android:textColor="@color/home_text_secondary"
+                            android:textSize="11sp"
+                        />
+
+                        <TextView
+                            android:id="@+id/statStepsCompleted"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/lexend_medium"
+                            android:textColor="@color/colorPrimaryNew"
+                            android:textSize="22sp"
+                            tools:text="48"
+                        />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="132dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    app:cardBackgroundColor="@color/home_card_bg"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="@color/auth_divider"
+                    app:strokeWidth="1dp"
+                >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                    >
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lexend_light"
+                            android:text="@string/stat_quizzes_passed"
+                            android:textColor="@color/home_text_secondary"
+                            android:textSize="11sp"
+                        />
+
+                        <TextView
+                            android:id="@+id/statQuizzesPassed"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/lexend_medium"
+                            android:textColor="@color/colorPrimaryNew"
+                            android:textSize="22sp"
+                            tools:text="6"
+                        />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="132dp"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/home_card_bg"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="@color/auth_divider"
+                    app:strokeWidth="1dp"
+                >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                    >
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lexend_light"
+                            android:text="@string/stat_day_streak"
+                            android:textColor="@color/home_text_secondary"
+                            android:textSize="11sp"
+                        />
+
+                        <TextView
+                            android:id="@+id/statDayStreak"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/lexend_medium"
+                            android:textColor="@color/colorPrimaryNew"
+                            android:textSize="22sp"
+                            tools:text="5"
+                        />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- 3. Radar -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_medium"
+            android:text="@string/profile_your_skills"
+            android:textColor="@color/home_text_primary"
+            android:textSize="16sp"
+        />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="@color/home_card_bg"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="@color/auth_divider"
+            app:strokeWidth="1dp"
+        >
+
+            <com.github.mikephil.charting.charts.RadarChart
+                android:id="@+id/skillsRadarChart"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:padding="8dp"
+            />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 4. In progress -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_medium"
+            android:text="@string/profile_courses_in_progress"
+            android:textColor="@color/home_text_primary"
+            android:textSize="16sp"
+        />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerInProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:nestedScrollingEnabled="false"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            tools:listitem="@layout/item_profile_course_mini"
+        />
+
+        <TextView
+            android:id="@+id/textInProgressEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_light"
+            android:gravity="center"
+            android:text="@string/profile_no_in_progress"
+            android:textColor="@color/home_text_secondary"
+            android:textSize="13sp"
+            android:visibility="gone"
+        />
+
+        <!-- 5. Badges -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_medium"
+            android:text="@string/profile_completed_courses"
+            android:textColor="@color/home_text_primary"
+            android:textSize="16sp"
+        />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerBadges"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="12dp"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_profile_badge"
+        />
+
+        <TextView
+            android:id="@+id/textBadgesEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_light"
+            android:gravity="center"
+            android:text="@string/profile_no_badges"
+            android:textColor="@color/home_text_secondary"
+            android:textSize="13sp"
+            android:visibility="gone"
+        />
+
+        <!-- 6. Settings -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/lexend_medium"
+            android:text="@string/profile_settings"
+            android:textColor="@color/home_text_primary"
+            android:textSize="16sp"
+        />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="@color/home_card_bg"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="@color/auth_divider"
+            app:strokeWidth="1dp"
+        >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="4dp"
+            >
+
+                <LinearLayout
+                    android:id="@+id/rowReminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp"
+                >
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                    >
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lexend_medium"
+                            android:text="@string/profile_reminders"
+                            android:textColor="@color/home_text_primary"
+                            android:textSize="15sp"
+                        />
+
+                        <TextView
+                            android:id="@+id/profileReminderTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/lexend_light"
+                            android:textColor="@color/home_text_secondary"
+                            android:textSize="13sp"
+                            tools:text="09:00"
+                        />
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchReminders"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                    />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/auth_divider"
+                />
+
+                <TextView
+                    android:id="@+id/rowEditInterests"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="@font/lexend_medium"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="14dp"
+                    android:text="@string/profile_edit_interests"
+                    android:textColor="@color/home_text_primary"
+                    android:textSize="15sp"
+                />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/auth_divider"
+                />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/profileLogoutButton"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lexend_medium"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp"
+                    android:text="@string/profile_sign_out"
+                    android:textColor="@color/auth_error"
+                    app:rippleColor="@color/light_gray"
+                />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

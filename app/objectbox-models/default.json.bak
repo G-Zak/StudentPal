@@ -1,0 +1,62 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:5141334852264776190",
+      "lastPropertyId": "7:4991526278430631352",
+      "name": "NoteChunk",
+      "properties": [
+        {
+          "id": "1:5278356922463642489",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7002900131143211671",
+          "name": "noteId",
+          "type": 9
+        },
+        {
+          "id": "3:5518660221269844342",
+          "name": "courseId",
+          "type": 9
+        },
+        {
+          "id": "4:2164131447412983600",
+          "name": "chunkText",
+          "type": 9
+        },
+        {
+          "id": "5:4893112540012107987",
+          "name": "chunkIndex",
+          "type": 5
+        },
+        {
+          "id": "6:8895518138435011731",
+          "name": "createdAt",
+          "type": 9
+        },
+        {
+          "id": "7:4991526278430631352",
+          "name": "embedding",
+          "type": 28
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:5141334852264776190",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

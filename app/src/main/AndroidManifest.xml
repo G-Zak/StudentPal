@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+>
+
+    <queries>
+        <package android:name="com.google.android.gms" />
+        <intent>
+            <action
+                android:name="com.google.android.gms.common.service.BIND_GPSSERVICE"
+            />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+    />
+
+    <application
+        android:name=".MyApplication"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StudentPal"
+        tools:targetApi="31"
+    >
+
+        <activity android:name=".Login" android:exported="false" />
+        <activity android:name=".SetUp_Password" android:exported="false" />
+        <activity
+            android:name=".presenter.City_Uni_selection"
+            android:exported="false"
+        />
+        <activity android:name=".presenter.Add_Info" android:exported="false" />
+        <activity
+            android:name=".presenter.birthday_selection"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.login2_choose_interest"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.SignUpActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+        >
+            <!-- GitHub OAuth redirect URI handler -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="studentpal"
+                    android:host="github-callback"
+                />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".presenter.activity.CourseDetailActivity"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.activity.QuizActivity"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.activity.NotesScanActivity"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.activity.VoiceNoteActivity"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.activity.ScanNoteActivity"
+            android:exported="false"
+        />
+        <activity
+            android:name=".presenter.activity.TypeNoteActivity"
+            android:exported="false"
+        />
+        <activity android:name=".test" android:exported="false" />
+        <activity
+            android:name=".presenter.SplashScreen"
+            android:exported="true"
+        >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".presenter.activity.AvatarActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+        />
+
+        <activity
+            android:name=".presenter.activity.MainActivity"
+            android:exported="true"
+        />
+
+        <activity
+            android:name=".presenter.activity.InterestSelectionActivity"
+            android:exported="false"
+        />
+
+        <activity
+            android:name=".presenter.activity.ProfileCameraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+        />
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts"
+        />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}"
+        />
+
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge"
+        />
+
+        <!-- Using tools:node="replace" ensures this definition overrides any library-provided FileProvider -->
+        <provider
+            android:name=".StudentPalFileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+        >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"
+            />
+        </provider>
+    </application>
+
+</manifest>

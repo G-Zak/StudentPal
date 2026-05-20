@@ -1,0 +1,129 @@
+<resources>
+    <string name="app_name">Student Pal</string>
+    <string name="login_msg">We\'ll send you an email to confirm your email address</string>
+    <string name="add_info_msg">Make sure it matches the name on your ID.</string>
+    <string name="add_info_msg_phone">We\'ll send an sms to confirm your number</string>
+    <string name="add_info_msg_TermsofService">By selecting <b>Agree and Continue</b>, I agree to Student Pal\'s Terms of service and acknowledge the <b><u>Privacy Policy</u></b>.</string>
+    <string name="Registere_here">if you don\'t have an account \nyou can <b><u>Register here!</u></b></string>
+    <string name="remember_me">Remember me</string>
+    <string name="recover_password"><u>Recover Password?</u></string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- UI Strings and Emojis using XML Entities for safety -->
+    <string name="good_morning">Good morning &#128075;</string>
+    <string name="good_afternoon">Good afternoon &#128075;</string>
+    <string name="good_evening">Good evening &#128075;</string>
+
+    <string name="emoji_books">&#128218;</string>
+    <string name="emoji_book">&#128216;</string>
+    <string name="emoji_calendar">&#128197;</string>
+    <string name="emoji_clipboard">&#128203;</string>
+    <string name="emoji_timer">&#9201;</string>
+    <string name="emoji_lock">&#128274;</string>
+    <string name="checkmark">&#10003;</string>
+
+    <string name="ai_loading_msg">Generating personalised topics with AI&#8230;</string>
+    <string name="personalised_suggestions_loading">Personalised suggestions loading&#8230;</string>
+    <string name="search_topics">Search topics&#8230;</string>
+
+    <string name="no_courses_yet">No courses yet</string>
+    <string name="complete_interests_msg">Complete your interests setup to get personalised courses</string>
+
+    <string name="step_3_of_3">Step 3 of 3</string>
+    <string name="what_do_you_want_to_learn">What do you want to learn?</string>
+    <string name="get_started">Get started</string>
+
+    <string name="your_progress">Your progress</string>
+    <string name="learning_path">Learning path</string>
+    <string name="take_quiz">Take quiz</string>
+
+    <string name="placeholder_duration">&#128197;  6 weeks</string>
+    <string name="placeholder_steps">&#128203;  8 steps</string>
+    <string name="placeholder_hours">&#9201;  ~3 hrs</string>
+    <string name="placeholder_time">&#9201; ~20 min</string>
+    <string name="placeholder_steps_count">0 of 6 steps</string>
+
+    <!-- Add (browse) courses -->
+    <string name="add_a_course_title">Add a course</string>
+    <string name="add_a_course_subtitle">Discover what to learn next</string>
+    <string name="search_courses_hint">Search courses</string>
+    <string name="add_to_my_courses">Add to my courses</string>
+    <string name="added_to_my_courses">Added &#10003;</string>
+    <string name="added_to_your_courses_snackbar">Added to your courses</string>
+    <string name="weeks_format">%1$d weeks</string>
+    <string name="login_to_add_courses">Sign in to add courses to your list</string>
+    <string name="chip_all">All</string>
+    <string name="chip_my_field">My field</string>
+    <string name="chip_trending">Trending</string>
+    <string name="chip_career_skills">Career skills</string>
+    <string name="chip_languages">Languages</string>
+    <string name="chip_sciences">Sciences</string>
+    <string name="chip_tech">Tech</string>
+    <string name="chip_arts">Arts</string>
+    <string name="my_field_filter_hint">Add your field of study in your profile to use this filter.</string>
+
+    <!-- Profile -->
+    <string name="profile_avatar">Profile photo</string>
+    <string name="change_profile_photo">Change profile photo</string>
+    <string name="profile_stats_title">Your stats</string>
+    <string name="stat_courses_enrolled">Courses enrolled</string>
+    <string name="stat_steps_completed">Steps completed</string>
+    <string name="stat_quizzes_passed">Quizzes passed</string>
+    <string name="stat_day_streak">Day streak</string>
+    <string name="profile_your_skills">Your skills</string>
+    <string name="profile_courses_in_progress">Courses in progress</string>
+    <string name="profile_completed_courses">Completed courses</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_reminders">Study reminders</string>
+    <string name="profile_reminder_tap_time">Tap to set time</string>
+    <string name="profile_edit_interests">Edit interests</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_no_in_progress">No courses in progress yet.</string>
+    <string name="profile_no_badges">Complete a course to earn badges.</string>
+
+    <!-- Profile photo & notes scan -->
+    <string name="photo_picker_title">Profile photo</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="photo_removed">Profile photo removed</string>
+    <string name="scan_note">Scan note</string>
+    <string name="capture">Capture</string>
+    <string name="review_scanned_note">Review note</string>
+    <string name="toggle_photo">Photo</string>
+    <string name="toggle_photo_hide">Hide photo</string>
+    <string name="toggle_photo_show">Show photo</string>
+    <string name="recognized_text_hint">Recognized text — you can edit</string>
+    <string name="source_course_label">Link to course (optional)</string>
+    <string name="source_course_none">None</string>
+    <string name="save_as_note">Save as note</string>
+    <string name="copy">Copy</string>
+    <string name="ask_ai">Ask AI</string>
+    <string name="note_saved">Note saved</string>
+    <string name="ai_summary_title">AI summary</string>
+    <string name="ai_loading">Thinking…</string>
+    <string name="camera_permission_denied">Camera permission denied</string>
+    <string name="processing_scan">Reading text…</string>
+    <string name="text_recognition_failed">Could not read text from image</string>
+
+    <!-- Voice assistant -->
+    <string name="voice_assistant_listening">Listening…</string>
+    <string name="voice_assistant_mic">Voice assistant</string>
+    <string name="voice_action_search">Search courses</string>
+    <string name="voice_action_quiz">Open quiz</string>
+    <string name="voice_action_explore">Explore</string>
+    <string name="voice_action_chat">Study Chat</string>
+    <string name="voice_snack_format">\"%1$s\" → %2$s</string>
+    <string name="voice_no_speech">Speech recognition unavailable</string>
+    <string name="voice_mic_permission">Microphone permission is required</string>
+    <string name="voice_quiz_no_enrollment">Enroll in a course to take a quiz</string>
+    <string name="voice_quiz_no_steps">No quiz steps found for your course</string>
+    <string name="tab_events">Events</string>
+    <string name="tab_study_chat">Study Chat</string>
+    <string name="study_chat_hint">Ask anything about your studies…</string>
+    <string name="study_chat_send">Send</string>
+    <string name="study_chat_you">You</string>
+    <string name="study_chat_assistant">Study assistant</string>
+    <string name="study_chat_thinking">Thinking…</string>
+</resources>

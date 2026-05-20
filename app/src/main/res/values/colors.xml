@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple">#4c2c5d</color>
+    <color name="beigBbg">#fdf8ed</color>
+    <color name="darkGreen">#0e4d5d</color>
+    <color name="lightYellow">#ffeecc</color>
+    <color name="blue">#1A63C2</color>
+    <color name="orange">#FEA602</color>
+    <color name="vlightyellow">#FDF8FD</color>
+    <color name="transparent">#00EDF8FD</color>
+    <color name="light_gray">#E0E0E0</color>
+
+    <!-- Auth screen design tokens -->
+    <color name="colorPrimaryNew">#5B4CF5</color>
+    <color name="colorPrimaryDark">#3D30D4</color>
+    <color name="auth_bg">#F8F7FF</color>
+    <color name="auth_surface">#FFFFFF</color>
+    <color name="auth_title">#1A1A2E</color>
+    <color name="auth_body">#3D3D56</color>
+    <color name="auth_hint">#8A8AA3</color>
+    <color name="auth_icon">#8A8AA3</color>
+    <color name="auth_divider">#E2E2EE</color>
+    <color name="auth_input_bg">#FFFFFF</color>
+    <color name="auth_input_stroke">#D0D0E5</color>
+    <color name="auth_input_stroke_focused">#5B4CF5</color>
+    <color name="auth_error">#E53935</color>
+
+    <!-- Password strength colors -->
+    <color name="strength_inactive">#E0E0E0</color>
+    <color name="strength_red">#EF5350</color>
+    <color name="strength_orange">#FF7043</color>
+    <color name="strength_yellow">#FFB300</color>
+    <color name="strength_green">#43A047</color>
+
+    <!-- Course difficulty strip colors -->
+    <color name="diff_beginner">#009688</color>   <!-- teal -->
+    <color name="diff_intermediate">#1A63C2</color> <!-- blue -->
+    <color name="diff_advanced">#FF8F00</color>    <!-- amber -->
+    <color name="diff_expert">#E53935</color>      <!-- red -->
+
+    <!-- Home screen -->
+    <color name="home_bg">#F4F6FB</color>
+    <color name="home_card_bg">#FFFFFF</color>
+    <color name="home_text_primary">#1A1A2E</color>
+    <color name="home_text_secondary">#6B6B8A</color>
+    <color name="home_progress_track">#E8E8F4</color>
+
+    <!-- Local AI chat screen -->
+    <color name="local_ai_bg">#F5F7FF</color>
+    <color name="local_ai_surface">#FFFFFF</color>
+    <color name="local_ai_surface_alt">#F8FAFF</color>
+    <color name="local_ai_border">#DCE3FF</color>
+    <color name="local_ai_user">#5B4CF5</color>
+    <color name="local_ai_assistant">#FFFFFF</color>
+    <color name="local_ai_text_primary">#172033</color>
+    <color name="local_ai_text_secondary">#667085</color>
+    <color name="local_ai_accent">#6F64F8</color>
+    <color name="black_trans_60">#99000000</color>
+    <color name="black_trans_30">#4D000000</color>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AuthTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/auth_input_bg</item>
+        <item name="boxStrokeColor">@color/auth_input_stroke</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="hintTextColor">@color/auth_hint</item>
+        <item name="errorTextColor">@color/auth_error</item>
+        <item name="android:textColorHint">@color/auth_hint</item>
+    </style>
+
+    <style name="OAuthIconButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">50dp</item>
+        <item name="strokeColor">@color/auth_input_stroke</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="iconGravity">start</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="android:textColor">@color/auth_body</item>
+        <item name="android:textSize">14sp</item>
+        <item name="rippleColor">@color/auth_input_stroke</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="CircleImageStyle">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Chip used for field-of-study selection -->
+    <style name="FieldChip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/auth_surface</item>
+        <item name="chipStrokeColor">@color/auth_input_stroke</item>
+        <item name="chipStrokeWidth">1.5dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="android:textColor">@color/auth_body</item>
+        <item name="android:textSize">13sp</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:layout_margin">4dp</item>
+    </style>
+
+</resources>

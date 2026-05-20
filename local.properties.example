@@ -1,0 +1,9 @@
+# local.properties.example
+# Copy to local.properties and set your machine IP or ngrok URL
+# Example:
+# BACKEND_URL=http://192.168.1.42:3000
+# Or using ngrok:
+# BACKEND_URL=https://abcd1234.ngrok.io
+
+# Optional: set other keys used by build (SDK path etc.)
+#sdk.dir=/Users/USERNAME/Library/Android/sdk

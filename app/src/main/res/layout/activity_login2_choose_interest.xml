@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/auth_bg"
+    tools:context=".presenter.login2_choose_interest">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingTop="52dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="0dp">
+
+        <!-- Step indicator -->
+        <TextView
+            android:id="@+id/tv_step_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Step 3 of 3"
+            android:textSize="12sp"
+            android:textColor="@color/auth_hint"
+            android:fontFamily="@font/lexend_medium"
+            android:layout_marginBottom="6dp" />
+
+        <ProgressBar
+            android:id="@+id/step_progress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="24dp"
+            android:max="3"
+            android:progress="3"
+            android:progressTint="@color/colorPrimaryNew"
+            android:progressBackgroundTint="@color/auth_divider" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="What do you want to learn?"
+            android:fontFamily="@font/lexend_medium"
+            android:textSize="22sp"
+            android:textColor="@color/auth_title"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Dynamic subtitle showing field + university -->
+        <TextView
+            android:id="@+id/sub_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/personalised_suggestions_loading"
+            android:textSize="13sp"
+            android:textColor="@color/auth_hint"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Search bar -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_search"
+            style="@style/AuthTextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="@string/search_topics"
+            app:startIconDrawable="@drawable/search"
+            app:startIconTint="@color/auth_icon">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Selection counter -->
+        <TextView
+            android:id="@+id/tv_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 / 8 selected  (min 3)"
+            android:textSize="12sp"
+            android:textColor="@color/auth_hint"
+            android:fontFamily="@font/lexend_medium"
+            android:layout_marginBottom="10dp" />
+
+        <!-- AI loading indicator -->
+        <LinearLayout
+            android:id="@+id/ai_loading_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp"
+            android:visibility="visible">
+
+            <ProgressBar
+                android:id="@+id/pb_ai_loading"
+                style="@android:style/Widget.ProgressBar.Small"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="8dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/colorPrimaryNew" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ai_loading_msg"
+                android:textSize="12sp"
+                android:textColor="@color/auth_hint" />
+        </LinearLayout>
+
+        <!-- Scrollable chip container -->
+        <ScrollView
+            android:id="@+id/scroll_chips"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="8dp"
+            android:scrollbars="none">
+
+            <com.google.android.flexbox.FlexboxLayout
+                android:id="@+id/flexbox_chips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:flexWrap="wrap"
+                app:flexDirection="row"
+                app:alignItems="flex_start"
+                app:justifyContent="flex_start" />
+
+        </ScrollView>
+
+        <!-- Get Started button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_next_inArea"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginBottom="20dp"
+            android:text="Get started"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:fontFamily="@font/lexend_medium"
+            android:enabled="false"
+            app:backgroundTint="@color/colorPrimaryNew"
+            app:cornerRadius="16dp"
+            app:rippleColor="#33FFFFFF" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

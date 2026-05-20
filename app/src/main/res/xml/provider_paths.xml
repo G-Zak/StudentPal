@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="images" path="profile_photos/" />
+    <files-path name="notes_images" path="notes_photos/" />
+    <cache-path name="cache" path="." />
+</paths>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="28dp"
+    android:background="@color/auth_bg">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:background="@color/auth_divider" />
+
+    <TextView
+        android:id="@+id/bs_terms_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:text="Terms of Service"
+        android:textSize="20sp"
+        android:fontFamily="@font/lexend_medium"
+        android:textColor="@color/auth_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/bs_terms_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome to StudentPal!\n\nThese Terms of Service govern your use of the StudentPal mobile application. By creating an account, you agree to these terms.\n\n1. Use of Service\nStudentPal is provided for educational and organizational purposes. You agree to use it lawfully and respectfully.\n\n2. Account Responsibility\nYou are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.\n\n3. Privacy\nYour privacy is important to us. Please review our Privacy Policy to understand how we collect, use, and protect your information.\n\n4. Content\nYou retain ownership of any content you submit. By submitting content, you grant StudentPal a non-exclusive license to display and use that content within the service.\n\n5. Termination\nWe reserve the right to suspend or terminate accounts that violate these terms.\n\n6. Changes\nWe may update these terms from time to time. Continued use of the service after changes constitutes acceptance."
+            android:textSize="14sp"
+            android:textColor="@color/auth_body"
+            android:lineSpacingExtra="3dp" />
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/bs_terms_close"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Close"
+        android:textColor="@color/white"
+        android:fontFamily="@font/lexend_medium"
+        app:backgroundTint="@color/colorPrimaryNew"
+        app:cornerRadius="14dp" />
+
+</LinearLayout>

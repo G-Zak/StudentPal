@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/auth_bg"
+    tools:context=".presenter.City_Uni_selection">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:paddingBottom="88dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingTop="52dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="16dp">
+
+            <!-- Step indicator -->
+            <TextView
+                android:id="@+id/tv_step_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Step 2 of 3"
+                android:textSize="12sp"
+                android:textColor="@color/auth_hint"
+                android:fontFamily="@font/lexend_medium"
+                android:layout_marginBottom="6dp" />
+
+            <ProgressBar
+                android:id="@+id/step_progress"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginBottom="28dp"
+                android:max="3"
+                android:progress="2"
+                android:progressTint="@color/colorPrimaryNew"
+                android:progressBackgroundTint="@color/auth_divider" />
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Where do you study?"
+                android:fontFamily="@font/lexend_medium"
+                android:textSize="24sp"
+                android:textColor="@color/auth_title"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tv_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Help us personalise your experience"
+                android:textSize="14sp"
+                android:textColor="@color/auth_hint"
+                android:layout_marginBottom="28dp" />
+
+            <!-- Country Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your country"
+                android:textSize="13sp"
+                android:fontFamily="@font/lexend_medium"
+                android:textColor="@color/auth_body"
+                android:layout_marginBottom="6dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_country"
+                style="@style/AuthTextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:hint="Select country"
+                app:startIconDrawable="@drawable/france"
+                app:startIconTint="@color/auth_icon"
+                app:endIconMode="dropdown_menu">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_country"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textAutoComplete"
+                    android:imeOptions="actionNext"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- City Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your city"
+                android:textSize="13sp"
+                android:fontFamily="@font/lexend_medium"
+                android:textColor="@color/auth_body"
+                android:layout_marginBottom="6dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_city"
+                style="@style/AuthTextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:hint="Select or type your city"
+                app:startIconDrawable="@drawable/search"
+                app:startIconTint="@color/auth_icon">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_city"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textCapWords"
+                    android:imeOptions="actionNext"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- University Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your university / school"
+                android:textSize="13sp"
+                android:fontFamily="@font/lexend_medium"
+                android:textColor="@color/auth_body"
+                android:layout_marginBottom="6dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_university"
+                style="@style/AuthTextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="Search your institution"
+                app:startIconDrawable="@drawable/search"
+                app:startIconTint="@color/auth_icon">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_university"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textCapWords"
+                    android:imeOptions="actionNext"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Other university free-text (hidden by default) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_university_other"
+                style="@style/AuthTextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:hint="Enter your institution name"
+                android:visibility="gone"
+                app:startIconDrawable="@drawable/person"
+                app:startIconTint="@color/auth_icon">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_university_other"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:imeOptions="actionNext" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Field of Study Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your field of study"
+                android:textSize="13sp"
+                android:fontFamily="@font/lexend_medium"
+                android:textColor="@color/auth_body"
+                android:layout_marginBottom="10dp"
+                android:layout_marginTop="4dp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:singleSelection="true"
+                app:selectionRequired="false">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_engineering"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Engineering" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_medicine"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Medicine" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_business"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Business" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_law"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Law" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_arts"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Arts" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_sciences"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sciences" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_it"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IT" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_architecture"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Architecture" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_languages"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Languages" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_social"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Social Sciences" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_education"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Education" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_other_field"
+                    style="@style/FieldChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Other" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Sticky Continue button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_next_inArea"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="20dp"
+        android:text="Continue"
+        android:textSize="16sp"
+        android:textColor="@color/white"
+        android:fontFamily="@font/lexend_medium"
+        android:enabled="false"
+        app:backgroundTint="@color/colorPrimaryNew"
+        app:cornerRadius="16dp"
+        app:rippleColor="#33FFFFFF" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

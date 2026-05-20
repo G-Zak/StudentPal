@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "699027162091",
+    "project_id": "studentpalv2",
+    "storage_bucket": "studentpalv2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:699027162091:android:84c0b39e6a5e298cd20fae",
+        "android_client_info": {
+          "package_name": "com.example.studentpal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "699027162091-1ti2j7680dm3a9eesl1al2678fpj5oul.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.studentpal",
+            "certificate_hash": "dd48e55463c86d4e82a7a6366aca5dcadb9008f4"
+          }
+        },
+        {
+          "client_id": "699027162091-fpaa9mda3sdokngikaegb2ubvmum52ti.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbvobUrpBY3bg6O55B7LZ12I8DChn0eRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "699027162091-fpaa9mda3sdokngikaegb2ubvmum52ti.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

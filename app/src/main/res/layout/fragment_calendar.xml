@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/home_bg">
+
+    <!-- ── Search bar (floating over map) ────────────────── -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/mapSearchLayout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="6dp"
+        app:boxCornerRadiusTopStart="28dp"
+        app:boxCornerRadiusTopEnd="28dp"
+        app:boxCornerRadiusBottomStart="28dp"
+        app:boxCornerRadiusBottomEnd="28dp"
+        app:boxStrokeWidth="0dp"
+        app:boxBackgroundColor="@color/home_card_bg"
+        app:startIconDrawable="@drawable/search"
+        app:startIconTint="@color/auth_hint">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/mapSearchInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Search study spots nearby…"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:imeOptions="actionSearch" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ── Filter chips ───────────────────────────────────── -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginBottom="4dp">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/mapFilterChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMapAll"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All"
+                android:checked="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMapLibrary"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📚 Library" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMapCafe"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="☕ Café" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMapPark"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌳 Park" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMapCowork"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💻 Coworking" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- ── Map (55%) ─────────────────────────────────────── -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="55">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/calendarMapHost"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Locate-me FAB -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabMyLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:src="@drawable/person"
+            android:contentDescription="My location"
+            app:backgroundTint="@color/home_card_bg"
+            app:tint="@color/colorPrimaryNew"
+            app:fabSize="mini" />
+    </FrameLayout>
+
+    <!-- ── "Nearby spots" label ──────────────────────────── -->
+    <TextView
+        android:id="@+id/nearbyTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nearby study spots"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/home_text_primary"
+        android:fontFamily="@font/lexend_medium"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp" />
+
+    <!-- ── Spots list (remaining 45%) ────────────────────── -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/nearbyRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="45"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false"
+        android:scrollbars="none" />
+
+</LinearLayout>
