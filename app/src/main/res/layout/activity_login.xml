@@ -202,5 +202,72 @@
             android:textSize="14sp"
             android:textColor="@color/auth_body" />
 
+        <!-- Demo access: a temporary guest session, no account or stored data needed -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/demo_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            app:cardBackgroundColor="#FFF8E7"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#F2D38B"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DEMO ACCESS"
+                    android:textColor="#8A5A00"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="This sign-in is only for exploring StudentPal: a temporary guest session, with no account and no stored data needed. What you see is sample content."
+                    android:textColor="#6B4B12"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="2dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_demo"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:text="Explore the demo"
+                    android:textColor="#8A5A00"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="#E0B84F" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="How StudentPal works"
+                    android:textColor="#6B4B12"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="• Courses with roadmaps and quizzes, and notes you can type, dictate or scan with the camera.\n• Nearby study spots and events on a map, study chat, and a profile radar of your progress.\n• Accounts use Firebase Authentication; notes and progress are stored in Firestore, and a Node.js + MongoDB API serves courses and analytics."
+                    android:textColor="#6B4B12"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
     </LinearLayout>
 </ScrollView>

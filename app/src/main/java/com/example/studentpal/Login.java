@@ -50,7 +50,7 @@ public class Login extends AppCompatActivity {
     private TextInputEditText etEmail, etPassword;
     private CheckBox cbRememberMe;
     private TextView tvForgotPassword, tvRegisterLink;
-    private MaterialButton btnSignIn, btnGoogle, btnGitHub;
+    private MaterialButton btnSignIn, btnGoogle, btnGitHub, btnDemo;
 
     // ------- Auth -------
     private AuthViewModel authViewModel;
@@ -90,6 +90,7 @@ public class Login extends AppCompatActivity {
         btnSignIn     = findViewById(R.id.btn_continue);
         btnGoogle     = findViewById(R.id.google_login);
         btnGitHub     = findViewById(R.id.gitHub_login);
+        btnDemo       = findViewById(R.id.btn_demo);
     }
 
     private void setupWindowInsets() {
@@ -174,6 +175,8 @@ public class Login extends AppCompatActivity {
     private void setupClickListeners() {
         btnSignIn.setOnClickListener(v -> loginUser());
 
+        btnDemo.setOnClickListener(v -> startDemoSession());
+
         tvForgotPassword.setOnClickListener(v -> showForgotPasswordDialog());
 
         tvRegisterLink.setOnClickListener(v ->
@@ -250,6 +253,31 @@ public class Login extends AppCompatActivity {
                 showError(message);
             }
         });
+    }
+
+    // =====================================================================
+    // Demo session
+    // =====================================================================
+
+    /**
+     * A Firebase anonymous session: a real, temporary user with no account and
+     * no stored data, so every screen works without anyone registering first.
+     * Needs the Anonymous provider enabled in Firebase Authentication.
+     */
+    private void startDemoSession() {
+        setLoading(true);
+        FirebaseAuth.getInstance().signInAnonymously()
+                .addOnSuccessListener(result -> {
+                    setLoading(false);
+                    Intent intent = new Intent(Login.this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    setLoading(false);
+                    showError("Demo sign-in is unavailable: enable Anonymous sign-in in Firebase Authentication.");
+                });
     }
 
     // =====================================================================
@@ -350,6 +378,7 @@ public class Login extends AppCompatActivity {
         btnSignIn.setText(loading ? "Signing in…" : "Sign in");
         btnGoogle.setEnabled(!loading);
         btnGitHub.setEnabled(!loading);
+        btnDemo.setEnabled(!loading);
         etEmail.setEnabled(!loading);
         etPassword.setEnabled(!loading);
     }
