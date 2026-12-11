@@ -10,6 +10,12 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // A registered account, not a demo (anonymous) session. Demo visitors can
+    // use their own data but cannot change anything other users see.
+    function isRegistered() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
     // ── User document + ALL user-owned subcollections ─────────────────
     match /users/{uid} {
       allow read, write: if isOwner(uid);
@@ -50,16 +56,19 @@ service cloud.firestore {
       }
     }
 
-    // ── Global course catalog (all signed-in users) ───────────────────
+    // ── Global course catalog (read: all signed-in, write: registered) ─
     match /courses/{courseId} {
       allow read: if signedIn();
-      allow write: if signedIn();
+      allow write: if isRegistered();
     }
 
     // ── Events ────────────────────────────────────────────────────────
     match /events/{eventId} {
       allow read: if signedIn();
-      allow create, delete: if signedIn();
+      allow create: if isRegistered()
+        && request.resource.data.createdBy == request.auth.uid;
+      allow delete: if isRegistered()
+        && resource.data.createdBy == request.auth.uid;
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['interestedCount']);
     }
